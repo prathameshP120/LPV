@@ -1,0 +1,314 @@
+#IMDB
+The review text is converted into numerical features using TF-IDF Vectorization, and then a Deep Neural Network predicts sentiment.
+import re
+• re = Regular Expression library
+• Used for text cleaning
+Why used?
+Movie reviews contain: • HTML tags• symbols• punctuation • numbers
+
+vectorizer = TfidfVectorizer(max_features=5000)
+Creates a TF-IDF vectorizer object.
+TfidfVectorizer
+
+It converts important words into numerical values based on how frequently they appear.
+• Important words get higher scores
+• Common less useful words get lower scores
+
+max_features=5000
+It selects only the top 5000 most important words from all reviews.
+This helps reduce unnecessary features and improves performance.
+
+
+
+#Google_Stock Price
+RNN is designed for sequential/time-series data.
+It remembers previous inputs while processing current input.
+
+Stock prices depend on previous days’ prices.
+Normal neural networks treat each input independently and may ignore past information.
+RNN can:
+•	remember previous values
+•	capture trends over time
+•	work well for time-series prediction
+That’s why RNN is suitable for stock price prediction.
+
+
+X_train = np.reshape(X_train, (X_train.shape[0], X_train.shape[1], 1))
+This step reshapes the training and testing data into the format required by the Recurrent Neural Network.
+RNN expects input in 3D format:
+(samples, timesteps, features)
+________________________________________
+X_train.shape
+Before reshape, it looks like:
+(940, 60)
+Meaning:
+•	940 → number of training samples
+•	60 → previous 60 days prices
+This is only 2D data.
+________________________________________
+X_train = np.reshape(X_train, (X_train.shape[0], X_train.shape[1], 1))
+Converts it into 3D format.
+Breakdown:
+•	X_train.shape[0] → number of samples
+•	X_train.shape[1] → number of timesteps (60 days)
+•	1 → number of features (only Open price)
+After reshape:
+(940, 60, 1)
+Meaning:
+•	940 samples
+•	60 previous days
+•	1 feature
+
+
+
+#Fashion Minst
+from tensorflow.keras.layers import Dense, Flatten, MaxPooling2D, Conv2D
+Imports different layers used to build the Convolutional Neural Network for the Fashion MNIST Dataset.
+________________________________________
+Conv2D
+Convolution layer.
+Extracts important image features like:
+•	edges
+•	patterns
+•	textures
+________________________________________
+MaxPooling2D
+Reduces image size and keeps important features.
+Helps reduce computation.
+________________________________________
+Flatten
+Converts 2D feature maps into 1D vector.
+Needed before passing data to Dense layer.
+________________________________________
+Dense
+Fully connected layer.
+Used for final classification of clothing images.
+Example output:
+•	shirt
+•	shoe
+•	bag
+
+
+model.add(Conv2D(
+    filters=64,
+    kernel_size=(3,3),
+    activation='relu',
+    input_shape=(28,28,1)
+))
+Adds Convolution layer.
+Meaning:
+	filters=64 → uses 64 filters to detect image features
+	kernel_size=(3,3) → filter size is 3×3
+	relu → activation function
+	input_shape=(28,28,1) → input image size:
+	28 rows
+	28 columns
+	1 channel (grayscale image)
+This layer detects:
+	edges
+	patterns
+	shapes
+ReLU:
+f(x)=max⁡(0,x)
+________________________________________
+model.add(MaxPooling2D(pool_size=(2,2)))
+Adds Max Pooling layer.
+	reduces image size
+	keeps important features
+	reduces computation
+Takes maximum value from 2×2 region.
+
+________________________________________
+model.add(Flatten())
+Converts 2D feature maps into 1D vector.
+Required before Dense layer.
+________________________________________
+
+model.add(Dense(128, activation='relu'))
+Adds fully connected hidden layer with 128 neurons.
+Learns complex image patterns.
+
+________________________________________
+model.add(Dense(10, activation='softmax'))
+Output layer.
+	10 neurons → 10 clothing categories
+	softmax → gives probability for each category
+
+P(y_i)=e^(z_i )/(∑e^(z_j ) )
+Final prediction:
+	shirt
+	bag
+	shoe
+	etc.
+
+
+
+#activation function
+1. Sigmoid Activation Function
+Definition
+The sigmoid function converts input values into a range between 0 and 1, making it useful for binary classification problems.
+Formula
+σ(x)=1/(1+e^(-x) )
+
+Output Range
+0<σ(x)<1
+
+Characteristics
+	S-shaped curve
+
+
+2. ReLU (Rectified Linear Unit)
+
+Definition:
+ReLU is one of the most commonly used activation functions in deep neural networks. It returns the input if it is positive; otherwise, it returns zero.
+
+Formula:
+ReLU(x)=max(0,x)
+
+Output Range:
+
+0≤output<∞
+
+
+
+#cnn
+
+A Convolutional Neural Network (CNN) is a type of deep learning model mainly used for image classification. It works somewhat like the human brain—first it detects simple features like edges, then shapes, and finally identifies complete objects.
+🔹 1. Input Layer
+The input layer takes the image as input.
+•	It can be a grayscale image (1 channel) or RGB image (3 channels).
+•	Pixel values are usually converted into the range 0 to 1 (normalization) to make learning easier.
+________________________________________
+🔹 2. Convolution Layer
+This is the most important layer in CNN.
+•	It uses small filters (like 3×3 or 5×5) that move across the image.
+•	At each position, it performs multiplication and addition.
+👉 This helps in extracting features such as:
+•	Edges
+•	Lines
+•	Patterns
+The output of this layer is called a feature map.
+🔁 5. Repeating Layers
+The combination of:
+•	Convolution + ReLU + Pooling
+is repeated multiple times.
+👉 This allows CNN to learn:
+•	First: edges
+•	Then: shapes
+•	Finally: full objects
+This stage is called Feature Extraction.
+________________________________________
+🔹 6. Flatten Layer
+After feature extraction, the data is still in 2D form.
+•	Flatten layer converts it into a 1D vector.
+👉 This is needed to connect with the next layer.
+________________________________________
+🔹 7. Fully Connected Layer
+This layer works like a normal neural network (ANN).
+•	All neurons are connected
+•	It uses extracted features to make decisions
+________________________________________
+🔹 8. Output Layer
+The output layer gives the final prediction.
+•	Uses Softmax (for multiple classes)
+•	Gives probability for each class
+👉 Example:
+•	Cat → 0.7
+•	Dog → 0.2
+•	Horse → 0.1
+
+
+////////////////////////////////////
+CUDA
+CUDA (Compute Unified Device Architecture) is a technology developed by NVIDIA that lets you use the GPU for general programming.
+CUDA allows you to use that GPU for tasks like:
+•	matrix multiplication 
+•	vector addition 
+•	deep learning 
+•	scientific calculations 
+________________________________________
+Example:
+If you have 1000 additions:
+A[i] + B[i]
+CUDA can create many GPU threads so many additions happen at the same time.
+That’s why your:
+•	vector addition 
+•	matrix multiplication 
+•	reduction (sum/min/max) 
+programs used CUDA.
+
+
+////////////////////////
+OpenMP
+OpenMP (Open Multi Processing) is used for parallel programming on CPU.
+It uses multiple CPU cores/threads.
+Example:
+If your CPU has 4 cores:
+OpenMP can divide work among those 4 cores.
+________________________________________
+You use directives like:
+#pragma omp parallel for
+to make loops run in parallel.
+That’s why your:
+•	parallel BFS 
+•	parallel DFS 
+•	parallel bubble sort 
+•	parallel merge sort 
+
+
+
+////////////////////RNN
+What is RNN?
+Recurrent Neural Network (RNN) is a type of neural network designed to process sequential data where the order of data is important.
+In RNN, the output of one step is fed as input to the next step through a hidden state (memory). This helps the network remember previous information while processing current input.
+It is mainly used for tasks such as:
+•	Text prediction 
+•	Sentiment analysis 
+•	Language translation 
+•	Speech recognition 
+•	Time series forecasting 
+•	Chatbots 
+Definition:
+RNN is a neural network in which the result of the previous step is used in the next step’s computation.
+________________________________________
+Need of RNN
+Traditional neural networks (ANNs) have some limitations:
+•	They treat all inputs independently 
+•	They cannot handle sequential data properly 
+•	They consider only current input 
+•	They cannot remember previous inputs 
+
+
+/////////////////////Linear Regression(Boston house Price)/////////////////
+Linear Regression is a supervised machine learning algorithm used to predict a continuous numerical value based on input data.
+It finds a best-fit straight line that shows the relationship between input (x) and output (y).
+Example:
+•	Study hours → predict exam marks 
+•	House size → predict house price 
+•	Years of experience → predict salary
+Linear Regression implemented using TensorFlow/Keras neural network framework.
+If you add hidden layers like:
+Dense(64, activation='relu')
+Dense(32, activation='relu')
+then it becomes a true deep neural network.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
